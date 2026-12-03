@@ -20,3 +20,7 @@ Mixed or large batches stay local. Smart Capture reports what completed and what
 
 ### Connection diagnostics and local draft recovery
 Gemini Settings includes a one-sample connection check that saves no record. All local batch text is staged before processing so unfinished entries remain reviewable. The approval boundary for mixed and sensitive text is unchanged. Verified in 273 baseline checks, 67 AI checks and a mobile-sized browser run with a simulated Gemini service. Live sign-in and a physical iPhone still require verification.
+
+## 1.0.0-core.1
+
+The hosted interface now serves the verified local core: task workflows, recurrence occurrences, backup and recovery, and offline shell. Apple Calendar and Outlook sync and background OS notifications are not included. Gemini live connection has not been verified; the Worker is not deployed as part of this frontend release. The existing lifeflow-source.zip remains a historical snapshot for the preceding build. See release.json for the deployed scope.
