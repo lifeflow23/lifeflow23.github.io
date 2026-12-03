@@ -17,3 +17,6 @@ No user records or credentials are included. See ASSET-LICENSES.md.
 ## December 3, 2026 — batch capture
 
 Mixed or large batches stay local. Smart Capture reports what completed and what needs review. The existing Gemini sign-in address is prefilled on this origin. 273 baseline and 65 mocked AI checks passed, plus browser batch persistence. Live Gemini on a physical iPhone has not yet been verified.
+
+### Connection diagnostics and local draft recovery
+Gemini Settings includes a one-sample connection check that saves no record. All local batch text is staged before processing so unfinished entries remain reviewable. The approval boundary for mixed and sensitive text is unchanged. Verified in 273 baseline checks, 67 AI checks and a mobile-sized browser run with a simulated Gemini service. Live sign-in and a physical iPhone still require verification.
