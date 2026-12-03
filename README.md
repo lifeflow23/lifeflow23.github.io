@@ -12,3 +12,8 @@ Smart Capture can use Gemini 3.5 Flash-Lite through a password-protected Cloudfl
 272 baseline checks and 62 AI checks passed. Live Gemini interpretation and isolated IndexedDB persistence were verified on November 1, 2026. Physical iPhone installation, keyboard, popup sign-in, and offline checks remain pending.
 
 No user records or credentials are included. See ASSET-LICENSES.md.
+
+
+## December 3, 2026 — batch capture
+
+Mixed or large batches stay local. Smart Capture reports what completed and what needs review. The existing Gemini sign-in address is prefilled on this origin. 273 baseline and 65 mocked AI checks passed, plus browser batch persistence. Live Gemini on a physical iPhone has not yet been verified.
