@@ -1,11 +1,12 @@
 {
   "application": "LifeFlow AI",
-  "version": "1.0.0-core.1",
-  "scope": "Verified local core",
-  "releaseDate": "2026-12-03",
+  "version": "1.0.0-core.2",
+  "scope": "Early access, local core and detailed calendar conflicts",
+  "releaseDate": "2026-12-07",
   "features": {
     "localTasks": true,
     "localCalendar": true,
+    "calendarConflictDetails": true,
     "offlineAppShell": true,
     "localBackup": true,
     "backgroundNotifications": false,
@@ -13,5 +14,5 @@
     "outlookSync": false,
     "liveGeminiVerified": false
   },
-  "artifactDigestSha256": "f95e4fd3a75fadad21cb5d1dc498ae123f45bd18087f513c9f81e410d4bf4c75"
+  "artifactDigestSha256": "cad9d96b3f747bca192e132e4f64bd464f16e8770d1076b611f4f6d2203871af"
 }
