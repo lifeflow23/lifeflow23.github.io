@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GdGE2X9oi4WjpdsFmi31p3CuXKTrFuN1ss/DRrXhM8U='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>LifeFlow | اختبار التقويم</title><style>body{font:17px system-ui;background:#111525;color:#fdfaff;margin:0}main{max-width:35rem;margin:3rem auto;padding:0 1.2rem}article{background:#222841;padding:1.2rem;border-radius:1rem}button{background:#c6baff;color:#19142a;padding:.6rem 1rem;border:0;border-radius:.6rem}small{color:#c0c7d8}</style></head><body><main><h1>اختبار تقويم LifeFlow</h1><article><h2 id="state">بانتظار وقت الموعد التجريبي</h2><p id="reading"></p><p id="previous"></p><p id="conflict"></p><button id="clear" hidden>امسح نتيجة الاختبار من الجهاز</button></article><p><small>صفحة اختبار منفصلة عن بيانات LifeFlow. تعالج وقت الموعد التجريبي على جهازك فقط، دون إرسال بيانات أو طلب بريد أو مزامنة خلفية.</small></p></main><script>(()=>{const el=id=>document.getElementById(id), key='lifeflow.calendar.qa.local.v1';
+const now=Date.now(), duration=8*3600000, expiry=86400000;
+const stamp=new Intl.DateTimeFormat('ar-SA',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh',calendar:'gregory'});
+const safe=(a,b)=>Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=now-expiry&&a<=now+8*expiry&&b>a&&b-a<=duration;
+const summary=(a,b)=>stamp.format(a)+' إلى '+stamp.format(b);
+const conflict=(entry,a,b)=>entry>=a&&entry<b;
+const raw=location.hash;
+if(raw)history.replaceState(null,'',location.pathname);
+const m=raw.match(/^#test=(\d{13}),(\d{13})$/);
+if(!m)return;
+const a=Number(m[1]),b=Number(m[2]);
+if(!safe(a,b)){el('state').textContent='الوقت التجريبي غير صالح أو خارج النطاق.';return;}
+let old;
+try{old=JSON.parse(sessionStorage.getItem(key)||localStorage.getItem(key)||'null');if(!old||!safe(old.start,old.end)||!Number.isSafeInteger(old.saved)||now-old.saved>expiry)old=null;}catch(_){old=null;}
+el('reading').textContent=summary(a,b);
+if(!old)el('state').textContent='وصل وقت الاختبار من الآيفون. غيّر وقت الموعد ساعة ثم شغّل السكربت مرة ثانية.';
+else {
+ el('previous').textContent='الوقت السابق: '+summary(old.start,old.end);
+ const example=old.start+Math.floor((old.end-old.start)/2);
+ el('state').textContent=old.start===a&&old.end===b?'وصل نفس الوقت؛ ما ظهر تغيير بعد.':'وصل الوقت الجديد من الآيفون.';
+ el('conflict').textContent='تذكير افتراضي في منتصف الوقت السابق: '+(conflict(example,a,b)?'ما زال داخل الموعد الجديد.':'زال التعارض مع الوقت الجديد.');
+}
+try{const rec=JSON.stringify({start:a,end:b,saved:now});sessionStorage.setItem(key,rec);localStorage.setItem(key,rec);}catch(_){el('previous').textContent+=' تعذر حفظ القراءة السابقة في هذا المتصفح.';}
+el('clear').hidden=false;el('clear').onclick=()=>{sessionStorage.removeItem(key);localStorage.removeItem(key);location.reload();};
+})();</script></body></html>
