@@ -1,7 +1,7 @@
 {
   "application": "LifeFlow AI",
-  "version": "1.0.0-core.2",
-  "scope": "Early access, local core and detailed calendar conflicts",
+  "version": "1.0.0-core.3",
+  "scope": "Early access; local core and Arabic reminder-time clarification",
   "releaseDate": "2026-12-07",
   "features": {
     "localTasks": true,
@@ -14,7 +14,7 @@
     "outlookSync": false,
     "liveGeminiVerified": true
   },
-  "artifactDigestSha256": "cad9d96b3f747bca192e132e4f64bd464f16e8770d1076b611f4f6d2203871af",
+  "artifactDigestSha256": "5082a85d222fff1d508f3f3f0da9f572f0b9db1067d53996c36a8b6cfc9ba584",
   "releaseVerification": {
     "gemini": {
       "verifiedOn": "2026-12-07",
