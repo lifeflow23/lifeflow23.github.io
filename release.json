@@ -12,7 +12,15 @@
     "backgroundNotifications": false,
     "appleCalendarSync": false,
     "outlookSync": false,
-    "liveGeminiVerified": false
+    "liveGeminiVerified": true
   },
-  "artifactDigestSha256": "cad9d96b3f747bca192e132e4f64bd464f16e8770d1076b611f4f6d2203871af"
+  "artifactDigestSha256": "cad9d96b3f747bca192e132e4f64bd464f16e8770d1076b611f4f6d2203871af",
+  "releaseVerification": {
+    "gemini": {
+      "verifiedOn": "2026-12-07",
+      "scope": "single-synthetic-request-through-live-app",
+      "credential": "temporary-free",
+      "isUptimeIndicator": false
+    }
+  }
 }
